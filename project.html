@@ -23,6 +23,9 @@
     <section>
     <figure id="Figure4"></figure>
   </section>
+    <section>
+    <figure id="Figure5"></figure>
+  </section>
   <script>
     const spec1 = {
       "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
@@ -90,6 +93,43 @@
       }
     };
     vegaEmbed('#Figure4', spec4);
+        const spec5 = {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "width": 700,
+      "height": 350,
+      "data": {"url": "https://raw.githubusercontent.com/billywelsh26-jpg/billywelsh26-jpg.github.io/main/agency_quarterly.json"},
+      "params": [{
+        "name": "agency_pick",
+        "value": "Department of Homeland Security",
+        "bind": {
+          "input": "select",
+          "name": "Choose an agency: ",
+          "options": [
+            "Department of Agriculture",
+            "Department of Energy",
+            "Department of Health and Human Services",
+            "Department of Homeland Security",
+            "Department of Justice",
+            "Department of State",
+            "Department of Transportation",
+            "Department of Veterans Affairs",
+            "General Services Administration",
+            "National Aeronautics and Space Administration"
+          ]
+        }
+      }],
+      "transform": [{"filter": "datum.agency === agency_pick"}],
+      "mark": {"type": "line", "point": true, "color": "#0072B2"},
+      "encoding": {
+        "x": {"field": "period", "type": "ordinal", "title": "Fiscal quarter", "axis": {"labelAngle": -45}},
+        "y": {"field": "obligations_bn", "type": "quantitative", "title": "Contract obligations ($ billions)"},
+        "tooltip": [
+          {"field": "period", "title": "Quarter"},
+          {"field": "obligations_bn", "title": "$ billions"}
+        ]
+      }
+    };
+    vegaEmbed('#Figure5', spec5);
   </script>
 </body>
 </html>
