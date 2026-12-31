@@ -17,6 +17,9 @@
   <section>
     <figure id="Figure2"></figure>
   </section>
+    <section>
+    <figure id="Figure3"></figure>
+  </section>
   <script>
     const spec1 = {
       "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
@@ -43,6 +46,28 @@
       }
     };
     vegaEmbed('#Figure2', spec2);
+        const spec3 = {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "width": 700,
+      "height": 400,
+      "data": {"url": "https://raw.githubusercontent.com/billywelsh26-jpg/billywelsh26-jpg.github.io/main/employment_vs_contracts_smooth.json"},
+      "layer": [
+        {
+          "mark": {"type": "line", "point": true},
+          "encoding": {
+            "x": {"field": "period", "type": "ordinal", "title": "Fiscal quarter", "axis": {"labelAngle": -45}},
+            "y": {"field": "yoy_pct", "type": "quantitative", "title": "Change vs. a year earlier (%)"},
+            "color": {"field": "series", "type": "nominal", "title": "Series",
+                      "scale": {"domain": ["Federal employees", "Civilian contract spending"], "range": ["#009E73", "#D55E00"]}}
+          }
+        },
+        {
+          "mark": {"type": "rule", "strokeDash": [4, 4], "color": "gray"},
+          "encoding": {"y": {"datum": 0}}
+        }
+      ]
+    };
+    vegaEmbed('#Figure3', spec3);
   </script>
 </body>
 </html>
