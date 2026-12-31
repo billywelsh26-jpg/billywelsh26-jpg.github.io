@@ -14,7 +14,9 @@
   <section>
     <figure id="Figure1"></figure>
   </section>
-
+  <section>
+    <figure id="Figure2"></figure>
+  </section>
   <script>
     const spec1 = {
       "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
@@ -28,6 +30,19 @@
       }
     };
     vegaEmbed('#Figure1', spec1);
+        const spec2 = {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "width": 700,
+      "height": 400,
+      "data": {"url": "https://raw.githubusercontent.com/billywelsh26-jpg/billywelsh26-jpg.github.io/main/contracts_by_quarter.json"},
+      "mark": {"type": "line", "point": true},
+      "encoding": {
+        "x": {"field": "period", "type": "ordinal", "title": "Fiscal quarter", "axis": {"labelAngle": -45}},
+        "y": {"field": "obligations_bn", "type": "quantitative", "title": "Contract obligations ($ billions)"},
+        "color": {"field": "type", "type": "nominal", "title": "Spending type", "scale": {"range": ["#0072B2", "#E69F00"]}}
+      }
+    };
+    vegaEmbed('#Figure2', spec2);
   </script>
 </body>
 </html>
