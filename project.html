@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Project</title>
+  <link rel="stylesheet" type="text/css" href="Example3.css">
+  <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+</head>
+<body>
+  <h1 class="big">Project</h1>
+
+  <section>
+    <figure id="Figure1"></figure>
+  </section>
+
+  <script>
+    const spec1 = {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "width": 700,
+      "height": 400,
+      "data": {"url": "https://raw.githubusercontent.com/billywelsh26-jpg/billywelsh26-jpg.github.io/main/federal_employment.json"},
+      "mark": "line",
+      "encoding": {
+        "x": {"field": "date", "type": "temporal", "title": "Date"},
+        "y": {"field": "employees_thousands", "type": "quantitative", "title": "Federal employees (thousands)", "scale": {"zero": false}}
+      }
+    };
+    vegaEmbed('#Figure1', spec1);
+  </script>
+</body>
+</html>
