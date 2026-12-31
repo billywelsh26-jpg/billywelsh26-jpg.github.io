@@ -20,6 +20,9 @@
     <section>
     <figure id="Figure3"></figure>
   </section>
+    <section>
+    <figure id="Figure4"></figure>
+  </section>
   <script>
     const spec1 = {
       "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
@@ -68,6 +71,25 @@
       ]
     };
     vegaEmbed('#Figure3', spec3);
+        const spec4 = {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "width": 600,
+      "height": 350,
+      "data": {"url": "https://raw.githubusercontent.com/billywelsh26-jpg/billywelsh26-jpg.github.io/main/agency_contracts.json"},
+      "mark": "bar",
+      "encoding": {
+        "y": {"field": "agency", "type": "nominal", "sort": "-x", "title": null},
+        "x": {"field": "change_pct", "type": "quantitative", "title": "Change in contract spending, FY2025 to FY2026 (%)"},
+        "color": {"condition": {"test": "datum.change_pct < 0", "value": "#D55E00"}, "value": "#0072B2"},
+        "tooltip": [
+          {"field": "agency", "title": "Agency"},
+          {"field": "fy2025_bn", "title": "FY2025 ($bn)"},
+          {"field": "fy2026_bn", "title": "FY2026 ($bn)"},
+          {"field": "change_pct", "title": "Change (%)"}
+        ]
+      }
+    };
+    vegaEmbed('#Figure4', spec4);
   </script>
 </body>
 </html>
